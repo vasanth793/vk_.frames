@@ -1,0 +1,6 @@
+# Uploaded files are static assets only — never execute anything here.
+php_flag engine off
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|phps|cgi|pl|py|sh|asp|aspx|jsp)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes -ExecCGI
