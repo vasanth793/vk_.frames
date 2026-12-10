@@ -1,0 +1,15 @@
+# VK.Frames platform — Apache configuration
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Never serve these directories directly
+RedirectMatch 404 ^/.*(config|includes|database)/.*$
+
+<FilesMatch "\.(sql|md|env|sh|log)$">
+  Require all denied
+</FilesMatch>
